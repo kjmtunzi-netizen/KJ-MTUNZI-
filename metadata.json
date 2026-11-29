@@ -1,0 +1,6 @@
+{
+  "name": "KJ CONNECT",
+  "description": "Real-time communication, WebRTC video calling, group messaging, and shared music platform.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
