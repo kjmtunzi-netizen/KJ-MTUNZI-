@@ -1,51 +1,24 @@
-# KJ CONNECT
+# KJ VIRTUAL PHONE 512
 
-A real-time, mobile-first communication, video calling, and curated music PWA built with React, TypeScript, Express, WebSockets, WebRTC, and Cloud SQL PostgreSQL.
+Native Android launcher starter project for Android 6.0+ (API 23+), designed with a dark cyber / neon-green interface.
 
-## Features
+## Included
+- Android HOME launcher intent: can be selected as the default Home app.
+- Home screen and app drawer showing installed launchable apps.
+- Local offline notes saved with SharedPreferences.
+- Basic storage information for the app-private filesystem.
+- Settings instructions for choosing the default launcher.
 
-- **Authentication & KJ Admin Control**: Email/password registration and sign-in (`scrypt` salted password hashing + HMAC-SHA256 session tokens), Google Sign-In via Firebase Auth, and a dedicated **KJ Admin** account (`kjmtunzi@gmail.com`) with exclusive permission to upload, edit, or delete KJ Music tracks.
-- **Real-Time Private & Group Messaging**: WebSocket-powered 1-to-1 and group chats supporting text, photos, videos, microphone voice notes, typing indicators, live online presence, and read receipts.
-- **Persistent Cloud Database & Media Storage**: All users, messages, groups, music metadata, call logs, and binary media chunks (`media_objects` / `media_chunks` with HTTP `206 Partial Content` range streaming) are persisted in PostgreSQL.
-- **1-to-1 WebRTC Video Calling**: Real-time offer/answer/ICE signaling over WebSockets, incoming call accept/reject UI, microphone mute, camera toggle, and front/rear camera switching.
-- **KJ Music Shared Library**: Continuous background audio playback across all tabs, play/pause/seek/repeat controls, and Service Worker caching for offline listening.
-- **Installable Offline-Ready PWA**: `vite-plugin-pwa` app shell caching, IndexedDB conversation/music caching, and automatic offline message outbox synchronization upon reconnection.
+## Build an APK
+1. Install Android Studio on a computer.
+2. Open this folder as an existing Gradle project.
+3. Allow Gradle sync and install Android SDK Platform 35 if requested.
+4. Select Build > Build Bundle(s) / APK(s) > Build APK(s).
+5. Install the generated APK on your Android phone.
+6. Press Home and choose **KJ VIRTUAL PHONE 512**, then choose **Always**.
 
-## Environment Configuration
-
-See `.env.example` for optional runtime variables:
-
-- `KJ_ADMIN_EMAIL`: Email address granted KJ Admin privileges (defaults to `kjmtunzi@gmail.com`).
-- `KJ_ADMIN_PASSCODE`: Optional server-side passcode override for KJ Admin sign-in. If unset, the owner can claim the KJ Admin account once from the **KJ Admin** tab on the sign-in screen.
-- `SESSION_SECRET`: Optional HMAC signing secret (falls back to a random per-process secret if unset).
-- `TURN_URL`, `TURN_USERNAME`, `TURN_CREDENTIAL`: WebRTC TURN relay configuration (see below).
-
-Database connection variables (`SQL_HOST`, `SQL_DB_NAME`, `SQL_USER`, `SQL_PASSWORD`, `SQL_ADMIN_USER`, `SQL_ADMIN_PASSWORD`) are injected by Cloud SQL in AI Studio.
-
-## WebRTC & TURN Server Requirements
-
-KJ CONNECT uses public Google STUN servers (`stun:stun.l.google.com:19302`) by default, which works for direct peer-to-peer calls on most home/office networks. However, **a TURN relay server is required in production** for reliable video calls when either participant is behind:
-- Carrier-grade NAT (mobile LTE/5G networks)
-- Symmetric NATs or restrictive corporate/university firewalls that block direct UDP hole-punching
-
-To enable TURN relaying:
-1. Provision a TURN server (e.g., self-hosted **coturn** or a managed provider like Metered/Cloudflare Calls).
-2. Set `TURN_URL` (e.g. `turns:turn.example.com:5349`), `TURN_USERNAME`, and `TURN_CREDENTIAL` in your environment secrets.
-3. The backend endpoint `/api/calls/ice-config` automatically includes your TURN credentials for authenticated callers without exposing them to unauthenticated users.
-
-## Local Development & Production Deployment
-
-```bash
-# Install dependencies
-npm install
-
-# Run full-stack Express + WebSocket + Vite dev server on port 3000
-npm run dev
-
-# Type-check and build production frontend bundle
-npm run lint
-npm run build
-
-# Start production server on port 3000
-npm start
-```
+## Important limitations
+- This is a native launcher starter, not a replacement Android operating system or virtual phone.
+- It does not create 512 GB of storage. The storage screen reports available/total app-private filesystem figures.
+- Cloud storage, AI assistant, media library indexing, widgets, and advanced launcher customization are not yet integrated.
+- Android Studio is required to compile the APK. This source ZIP is not itself an APK.
