@@ -31,13 +31,19 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
         with:
+          log-accepted-android-sdk-licenses: false
           packages: |
             platform-tools
             platforms;android-35
             build-tools;35.0.0
 
+      - name: Accept SDK licenses & grant gradlew permission
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          chmod +x ./gradlew
+
       - name: Build debug APK
-        run: gradle assembleDebug --stacktrace
+        run: ./gradlew assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
@@ -45,3 +51,4 @@ jobs:
           name: KJ-VIRTUAL-PHONE-512-V2-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+          
