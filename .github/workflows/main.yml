@@ -1,10 +1,3 @@
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install SDK Packages
-        run: |
-          yes | sdkmanager --licenses
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 name: KJ VIRTUAL PHONE 512 V2 APK BUILDER
 
 "on":
@@ -18,39 +11,38 @@ permissions:
 
 jobs:
   build:
-    name: Build KJ Android APK
+    name: Build Android APK
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Java
+      - name: Install Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
+      - name: Install Android SDK
         uses: android-actions/setup-android@v3
-        with:
-          packages: |
-            platform-tools
-            platforms;android-35
-            build-tools;35.0.0
 
-      - name: Setup Gradle
+      - name: Install SDK packages
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Install Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Build Debug APK
-        run: gradle assembleDebugFix KJ Virtual Phone 512 V2 GitHub Actions workflow and Android SDK build configuration
-Fix KJ Virtual Phone 512 V2 GitHub Actions workflow and Android SDK build configuration
+      - name: Build APK
+        run: gradle assembleDebug
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: KJ-VIRTUAL-PHONE-512-V2
+          name: KJ-VIRTUAL-PHONE-512-V2-APK
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
-          
