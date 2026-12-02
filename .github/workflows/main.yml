@@ -1,4 +1,10 @@
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
 
+      - name: Install SDK Packages
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 name: KJ VIRTUAL PHONE 512 V2 APK BUILDER
 
 "on":
