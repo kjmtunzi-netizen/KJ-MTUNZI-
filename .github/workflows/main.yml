@@ -46,7 +46,7 @@ jobs:
 
       - name: Build Debug APK
         run: gradle assembleDebugFix KJ Virtual Phone 512 V2 GitHub Actions workflow and Android SDK build configuration
-
+Fix KJ Virtual Phone 512 V2 GitHub Actions workflow and Android SDK build configuration
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
